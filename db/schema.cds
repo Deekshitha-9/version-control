@@ -23,7 +23,6 @@ entity Customers : cuid, managed {
 
 // ─── CustomerSnapshots ────────────────────────────────────────────
 entity CustomerSnapshots : cuid, managed {
-
     versionNo        : Integer;
     versionLabel     : String(50);
     snapshotDate     : DateTime;
@@ -41,24 +40,6 @@ entity CustomerSnapshots : cuid, managed {
     customer         : Association to Customers;
 }
 
-// ─── ProductSnapshots ─────────────────────────────────────────────
-entity ProductSnapshots : cuid {
-    snapshot      : Association to CustomerSnapshots;
-    productNumber : String(20);
-    productName   : String(100);
-    category      : String(50);
-    price         : Decimal(10, 2);
-}
-
-// ─── OrderSnapshots ───────────────────────────────────────────────
-entity OrderSnapshots : cuid {
-    snapshot    : Association to CustomerSnapshots;
-    orderNumber : String(20);
-    orderDate   : Date;
-    quantity    : Integer;
-    totalAmount : Decimal(10, 2);
-}
-
 // ─── Products ─────────────────────────────────────────────────────
 @cds.persistence.journal
 entity Products : cuid, managed {
@@ -72,12 +53,30 @@ entity Products : cuid, managed {
     productName   : String(100);
 }
 
+// ─── ProductSnapshots ─────────────────────────────────────────────
+entity ProductSnapshots : cuid {
+    snapshot      : Association to CustomerSnapshots;
+    productNumber : String(20);
+    productName   : String(100);
+    category      : String(50);
+    price         : Decimal(10, 2);
+}
+
 // ─── Orders ───────────────────────────────────────────────────────
 @cds.persistence.journal
 entity Orders : cuid, managed {
     orderNumber : String(20) @plugin.numberrange.rangeid: 'ORDERID';
-    customer    : Association to Customers;
     orderDate   : Date;
     quantity    : Integer;
     totalAmount : Decimal(10, 2);
+    customer    : Association to Customers;
+}
+
+// ─── OrderSnapshots ───────────────────────────────────────────────
+entity OrderSnapshots : cuid {
+    orderNumber : String(20);
+    orderDate   : Date;
+    quantity    : Integer;
+    totalAmount : Decimal(10, 2);
+    snapshot    : Association to CustomerSnapshots;
 }

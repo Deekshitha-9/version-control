@@ -27,6 +27,12 @@ annotate service.Customers with @(
 
     UI.Facets : [
         {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'gi',
+            ID : 'gi',
+            Target : '@UI.FieldGroup#gi',
+        },
+        {
             $Type  : 'UI.ReferenceFacet',
             ID     : 'GeneralInfo',
             Label  : 'General Information',
@@ -43,7 +49,7 @@ annotate service.Customers with @(
             ID     : 'Orders',
             Label  : 'Orders',
             Target : 'orders/@UI.LineItem'
-        }
+        },
     ],
 
     UI.FieldGroup #General : {
@@ -57,7 +63,62 @@ annotate service.Customers with @(
             { $Type: 'UI.DataField', Value: phone,
                 Label : '{i18n>Phone}',          }
         ]
-    }
+    },
+    UI.FieldGroup #gi : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Value : customerName,
+                Label : 'customerName',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : customerNumber,
+                Label : 'customerNumber',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : email,
+                Label : 'email',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : ID,
+                Label : 'ID',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : phone,
+                Label : 'phone',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : version,
+                Label : 'version',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : orders.orderDate,
+                Label : 'orderDate',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : orders.orderNumber,
+                Label : 'orderNumber',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : orders.quantity,
+                Label : 'quantity',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : orders.totalAmount,
+                Label : 'totalAmount',
+            },
+        ],
+    },
 
 );
 
